@@ -62,13 +62,14 @@ The response will include:
 
 ### 2. Use the Component (Client-side)
 
-Pass the `orderId`, `clientSecret`, and optional configuration to the component:
+Pass your client-side API key (`ck_...`) along with the `orderId`, `clientSecret`, and optional configuration to the component:
 
 ```swift
 import SwiftUI
 import CrossmintCheckout
 
 CrossmintEmbeddedCheckout(
+    apiKey: "ck_production_...",
     orderId: "your-order-id",
     clientSecret: "your-client-secret",
     payment: CheckoutPayment(
@@ -166,6 +167,7 @@ See full documentation: [Get Order API](https://docs.crossmint.com/api-reference
 
 ## Available Properties
 
+- `apiKey` - Your client-side API key (`ck_...`) (required)
 - `orderId` - Order identifier from create order API
 - `clientSecret` - Client secret from create order API
 - `payment` - Payment method configuration (crypto, fiat, allowed methods)
